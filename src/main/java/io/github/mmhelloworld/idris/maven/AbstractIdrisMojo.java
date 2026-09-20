@@ -198,7 +198,7 @@ public abstract class AbstractIdrisMojo extends AbstractMojo {
     var artifact = new DefaultArtifact(compilerGroupId, compilerArtifactId, "", "zip", version);
     var request = new ArtifactRequest(artifact, remoteRepositories, null);
     try {
-      return repoSystem.resolveArtifact(repoSession, request).getArtifact().getPath().toFile();
+      return repoSystem.resolveArtifact(repoSession, request).getArtifact().getFile();
     } catch (ArtifactResolutionException e) {
       throw new MojoExecutionException(
         "Failed to resolve Idris compiler distribution %s:%s:zip:%s".formatted(compilerGroupId, compilerArtifactId, version), e);
