@@ -47,7 +47,7 @@ public class IdrisPackageMojo extends AbstractIdrisMojo {
     var pkg = resolvePackageFile();
     getLog().info("Packaging Idris library " + pkg.getName() + " (JVM backend)");
     var staging = prepareStagingDirectory();
-    runIdris(List.of("--install", pkg.getAbsolutePath()), pkg.getParentFile(), staging);
+    runIdris(withArgs(List.of("--install", pkg.getAbsolutePath()), compileJvmClasspathArgs()), pkg.getParentFile(), staging);
     var zip = zipInstalledPackages(findInstalledPackagesDir(staging));
     projectHelper.attachArtifact(project, IDRIS_PACKAGE_TYPE, IDRIS_CLASSIFIER, zip.toFile());
     getLog().info("Attached Idris package artifact " + project.getGroupId() + ":"

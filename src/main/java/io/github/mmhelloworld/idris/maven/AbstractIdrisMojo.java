@@ -4,6 +4,7 @@ import io.vavr.CheckedConsumer;
 import io.vavr.CheckedFunction1;
 import io.vavr.control.Option;
 import org.apache.maven.artifact.Artifact;
+import org.apache.maven.artifact.DependencyResolutionRequiredException;
 import org.apache.maven.execution.MavenSession;
 import org.apache.maven.model.Dependency;
 import org.apache.maven.plugin.AbstractMojo;
@@ -280,6 +281,41 @@ public abstract class AbstractIdrisMojo extends AbstractMojo {
    */
   protected void runIdris(List<String> idrisArgs, File workingDirectory) throws MojoExecutionException {
     runIdris(idrisArgs, workingDirectory, null);
+  }
+
+  /**
+   * Compiler arguments naming the project's resolved classpath as the JVM FFI classpath, so the
+   * {@code jvmimports} declared in the package file (and any {@code --jvm-ffi-import}) resolve the
+   * project's own dependencies rather than only the JDK. Empty when the project has no classpath.
+   */
+  protected List<String> jvmClasspathArgs(List<String> classpathElements) {
+    if (classpathElements == null || classpathElements.isEmpty()) {
+      return List.of();
+    }
+    return List.of("--jvm-classpath", String.join(File.pathSeparator, classpathElements));
+  }
+
+  /** {@link #jvmClasspathArgs(List)} for the compile-scope classpath. */
+  protected List<String> compileJvmClasspathArgs() throws MojoExecutionException {
+    try {
+      return jvmClasspathArgs(project.getCompileClasspathElements());
+    } catch (DependencyResolutionRequiredException e) {
+      throw new MojoExecutionException("Failed to resolve the compile classpath for JVM FFI imports", e);
+    }
+  }
+
+  /** {@link #jvmClasspathArgs(List)} for the test-scope classpath. */
+  protected List<String> testJvmClasspathArgs() throws MojoExecutionException {
+    try {
+      return jvmClasspathArgs(project.getTestClasspathElements());
+    } catch (DependencyResolutionRequiredException e) {
+      throw new MojoExecutionException("Failed to resolve the test classpath for JVM FFI imports", e);
+    }
+  }
+
+  /** {@code idrisArgs} followed by {@code classpathArgs}. */
+  protected static List<String> withArgs(List<String> idrisArgs, List<String> classpathArgs) {
+    return Stream.concat(idrisArgs.stream(), classpathArgs.stream()).toList();
   }
 
   /**

@@ -33,7 +33,7 @@ public class IdrisCompileMojo extends AbstractIdrisMojo {
     var pkg = resolvePackageFile();
     var workingDirectory = pkg.getParentFile();
     getLog().info("Compiling Idris package " + pkg.getName() + " (JVM backend)");
-    runIdris(List.of("--build", pkg.getAbsolutePath()), workingDirectory);
+    runIdris(withArgs(List.of("--build", pkg.getAbsolutePath()), compileJvmClasspathArgs()), workingDirectory);
     var copied = copyCompiledClasses(workingDirectory, outputDirectory);
     getLog().info("Copied " + copied + " compiled class file(s) to " + outputDirectory);
   }

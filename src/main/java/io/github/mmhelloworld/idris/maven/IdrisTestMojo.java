@@ -64,7 +64,7 @@ public class IdrisTestMojo extends AbstractIdrisMojo {
     }
     var workingDirectory = testPackageFile.getParentFile();
     getLog().info("Building Idris test package " + testPackageFile.getName());
-    runIdris(List.of("--build", testPackageFile.getAbsolutePath()), workingDirectory);
+    runIdris(withArgs(List.of("--build", testPackageFile.getAbsolutePath()), testJvmClasspathArgs()), workingDirectory);
     var entryPoint = testMainClass != null && !testMainClass.isBlank()
         ? testMainClass
         : mainClassFor(testPackageFile);
