@@ -1,6 +1,14 @@
 # Changelog
 
-## 0.1.0 (unreleased)
+## 0.1.0
+
+- The compile, package and test goals pass the classpath of the project's dependencies to the
+  compiler (`--jvm-classpath`), so that `jvmimports` in the package file can name classes of those
+  dependencies. This needs Idris JVM 0.8.7 or later.
+- Fixed a `NoSuchMethodError` on Maven 3.9.
+- Tested with Idris JVM 0.8.8.
+
+## 0.0.1
 
 Initial release.
 

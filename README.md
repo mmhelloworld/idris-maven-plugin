@@ -24,7 +24,7 @@ link against. The compiler is downloaded once, unpacked into a local cache, and 
   <dependency>
     <groupId>io.github.mmhelloworld</groupId>
     <artifactId>idris-jvm-runtime</artifactId>
-    <version>0.8.4</version>
+    <version>0.8.8</version>
   </dependency>
 </dependencies>
 

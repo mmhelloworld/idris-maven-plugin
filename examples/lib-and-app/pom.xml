@@ -12,7 +12,7 @@
     <properties>
         <maven.compiler.release>21</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <idris.version>0.8.4-SNAPSHOT</idris.version>
+        <idris.version>0.8.8</idris.version>
     </properties>
 
     <modules>
